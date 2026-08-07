@@ -7,6 +7,11 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   link.rel = "noopener noreferrer";
 });
 
+document.querySelectorAll(".buy").forEach((link) => {
+  const label = link.textContent.replace("↗", "").trim();
+  link.innerHTML = `${label} <span class="purchase-arrow" aria-hidden="true">→</span>`;
+});
+
 const filters = document.querySelectorAll("[data-filter]");
 const cards = document.querySelectorAll(".product-card");
 const count = document.querySelector("#product-count");

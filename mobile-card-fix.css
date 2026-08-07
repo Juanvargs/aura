@@ -1,0 +1,33 @@
+@media (max-width: 760px) {
+  .image-wrap {
+    height: 230px;
+    padding: 1.2rem 1.2rem 1.9rem;
+  }
+
+  .image-wrap img {
+    max-height: calc(100% - 0.7rem);
+  }
+
+  .card-content {
+    padding: 1.4rem 1rem 1rem;
+  }
+
+  .card-content .type {
+    margin: 0 0 0.75rem;
+    line-height: 1.4;
+  }
+}
+
+.buy .purchase-arrow {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.15em;
+  line-height: 1;
+  vertical-align: -0.05em;
+  transition: transform 0.2s ease;
+}
+
+.buy:hover .purchase-arrow {
+  transform: translateX(3px);
+}
