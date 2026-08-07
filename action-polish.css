@@ -1,0 +1,66 @@
+.elegant-arrow {
+  display: inline-block;
+  margin-left: 0.38em;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.08em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: -0.04em;
+  transition: transform 0.2s ease;
+}
+
+a:hover .elegant-arrow,
+button:hover .elegant-arrow {
+  transform: translateX(3px);
+}
+
+.image-wrap {
+  border-bottom: 1px solid #ece7df;
+}
+
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header:not(.site-header) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+header:not(.site-header) .back {
+  justify-self: start;
+}
+
+header:not(.site-header) .brand {
+  justify-self: center;
+}
+
+header:not(.site-header) .header-buy {
+  justify-self: end;
+}
+
+body.catalog-active .whatsapp {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+@media (max-width: 760px) {
+  header:not(.site-header) {
+    grid-template-columns: 2.6rem 1fr auto;
+    gap: 0.45rem;
+  }
+
+  header:not(.site-header) .brand {
+    width: 58px;
+    height: 54px;
+  }
+
+  header:not(.site-header) .header-buy {
+    padding: 0.58rem 0.68rem;
+    white-space: nowrap;
+  }
+}

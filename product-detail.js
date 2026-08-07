@@ -2,6 +2,13 @@ const params = new URLSearchParams(window.location.search);
 const id = params.get("product");
 const product = window.AURA_PRODUCTS[id];
 const phone = "573212156678";
+
+function useElegantArrows() {
+  document.querySelectorAll("a, button").forEach((element) => {
+    if (!element.innerHTML.includes("↗")) return;
+    element.innerHTML = element.innerHTML.replaceAll("↗", '<span class="elegant-arrow" aria-hidden="true">→</span>');
+  });
+}
 const productStories = {
   "oil-control": { science:"Los filtros de la fórmula se orientan a UVA, UVB y luz HEVL. La L-carnitina y las micropartículas absorbentes son el núcleo de su enfoque Oil Control para piel con brillo.", questions:["¿Sientes que algunos protectores te dejan la piel brillante o pesada durante el día?","¿Ese brillo hace que evites reaplicar la protección solar?","¿Te serviría una textura ligera con acabado seco al tacto para hacer más fácil usar SPF todos los días?"] },
   "fusion-water": { science:"Fusion Water MAGIC Light une filtros SPF 50, pigmentos de color y activos hidratantes/antioxidantes. El objetivo es proteger mientras deja una cobertura visual ligera y uniforme.", questions:["¿Buscas protegerte del sol pero prefieres evitar una base pesada?","¿Te cuesta encontrar un SPF que se vea natural sobre tu tono de piel?","¿Te ayudaría tener protección y una cobertura ligera en un mismo paso de mañana?"] },
@@ -50,6 +57,7 @@ if (!product) {
     <section class="closing reveal"><p class="eyebrow">AURA E&amp;B</p><h2>¿Este es el producto que tu rutina estaba buscando?</h2><p>Escríbenos y confirmamos disponibilidad, precio y entrega antes de tu compra.</p><a class="cta" href="https://wa.me/${phone}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">${action} ↗</a></section>`;
   document.querySelector("#header-buy").href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   document.querySelector("#header-buy").target = "_blank";
+  useElegantArrows();
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("visible")), { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 }

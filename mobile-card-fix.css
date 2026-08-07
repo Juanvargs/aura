@@ -18,20 +18,6 @@
   }
 }
 
-.buy .purchase-arrow {
-  display: inline-block;
-  margin-left: 0.35rem;
-  font-family: "DM Sans", sans-serif;
-  font-size: 1.15em;
-  line-height: 1;
-  vertical-align: -0.05em;
-  transition: transform 0.2s ease;
-}
-
-.buy:hover .purchase-arrow {
-  transform: translateX(3px);
-}
-
 @media (max-width: 760px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

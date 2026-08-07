@@ -7,10 +7,14 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   link.rel = "noopener noreferrer";
 });
 
-document.querySelectorAll(".buy").forEach((link) => {
-  const label = link.textContent.replace("↗", "").trim();
-  link.innerHTML = `${label} <span class="purchase-arrow" aria-hidden="true">→</span>`;
-});
+function useElegantArrows(scope = document) {
+  scope.querySelectorAll("a, button").forEach((element) => {
+    if (!element.innerHTML.includes("↗")) return;
+    element.innerHTML = element.innerHTML.replaceAll("↗", '<span class="elegant-arrow" aria-hidden="true">→</span>');
+  });
+}
+
+useElegantArrows();
 
 const filters = document.querySelectorAll("[data-filter]");
 const cards = document.querySelectorAll(".product-card");
@@ -65,6 +69,15 @@ const diagnosisResult = document.querySelector(".diagnosis-result");
 const diagnosisTitle = diagnosisResult.querySelector("h3");
 const diagnosisText = diagnosisResult.querySelector("p:not(.eyebrow)");
 const diagnosisAction = diagnosisResult.querySelector(".diagnosis-action");
+
+const catalogSection = document.querySelector("#catalogo");
+const floatingWhatsapp = document.querySelector(".whatsapp");
+
+if (catalogSection && floatingWhatsapp) {
+  new IntersectionObserver((entries) => {
+    document.body.classList.toggle("catalog-active", entries[0].isIntersecting);
+  }, { threshold: 0.06 }).observe(catalogSection);
+}
 
 document.querySelectorAll("[data-diagnosis]").forEach((button) => button.addEventListener("click", () => {
   const result = diagnosisContent[button.dataset.diagnosis];
