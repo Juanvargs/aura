@@ -1,0 +1,1 @@
+.product-copy h1{font-size:clamp(2.8rem,4.3vw,4.8rem);max-width:600px}.full-product-name{max-width:460px;margin:.7rem 0 0;color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}@media(max-width:760px){.product-copy h1{font-size:clamp(2.75rem,12vw,4rem);line-height:1.02}}
