@@ -19,6 +19,16 @@ const productStories = {
   "bioderma-sensibio": { science:"Las micelas son estructuras limpiadoras que atraen maquillaje e impurezas. Bioderma las formula con inspiración en los lípidos cutáneos, pH fisiológico y un complejo de azúcares biomiméticos calmantes.", questions:["¿Tu piel se siente incómoda cuando retiras maquillaje o limpias alrededor de los ojos?","¿Te gustaría reducir pasos y evitar el enjuague cuando necesitas una limpieza suave?","¿Te serviría una opción micelar para mañana o noche que respete la sensación de confort?"] },
   "cerave-hydrating-19": { science:"Esta presentación amplia mantiene el enfoque de ceramidas, ácido hialurónico y MVE® del limpiador hidratante para una limpieza suave y frecuente.", questions:["¿Usas limpiador a diario y quieres un formato que acompañe una rutina constante?","¿Notas tirantez con limpiadores comunes?","¿Te ayudaría una presentación amplia de un limpiador para piel normal a seca y sensible?"] }
 };
+const editorialVisuals = {
+  "oil-control": { image:"assets/editorial/solar-matte.svg", eyebrow:"Protección de acabado mate", title:"Defensa ligera para días de brillo.", copy:"Una composición visual que acompaña su enfoque de filtros solares, control de sebo y sensación seca al tacto." },
+  "fusion-water": { image:"assets/editorial/solar-glow.svg", eyebrow:"Protección con luz", title:"Protección que se integra a tu tono.", copy:"Capas de protección, hidratación y pigmentos ligeros se encuentran en una experiencia pensada para la rutina diaria." },
+  "cetaphil-cleanser": { image:"assets/editorial/cleanse-balance.svg", eyebrow:"Limpieza en equilibrio", title:"Retirar impurezas sin perder confort.", copy:"Las formas fluidas representan una limpieza diaria que busca sentirse efectiva y respetuosa con la piel." },
+  "cerave-foaming": { image:"assets/editorial/cleanse-balance.svg", eyebrow:"Limpieza y barrera", title:"Frescura que respeta el equilibrio.", copy:"La espuma elimina lo que sobra; los activos de apoyo acompañan la sensación de confort después del lavado." },
+  "cerave-hydrating-16": { image:"assets/editorial/hydrate-barrier.svg", eyebrow:"Hidratación y barrera", title:"Limpia sin dejar atrás la hidratación.", copy:"Capas, lípidos y gotas representan el enfoque de limpieza suave y apoyo a la barrera que guía esta fórmula." },
+  "cerave-moisturizing": { image:"assets/editorial/hydrate-barrier.svg", eyebrow:"Hidratación duradera", title:"Confort visible, capa tras capa.", copy:"Una lectura visual de la crema: ceramidas, humectantes y una barrera que acompaña rostro y cuerpo." },
+  "bioderma-sensibio": { image:"assets/editorial/micellar-comfort.svg", eyebrow:"Tecnología micelar", title:"Micelas que limpian con suavidad.", copy:"Círculos y ondas inspirados en las micelas: estructuras que ayudan a capturar impurezas sin necesidad de enjuague." },
+  "cerave-hydrating-19": { image:"assets/editorial/hydrate-barrier.svg", eyebrow:"Hidratación y barrera", title:"Una rutina suave que acompaña todos los días.", copy:"La versión de formato amplio conserva el mismo enfoque de limpieza confortable y apoyo a la barrera." }
+};
 const displayNames = {
   "oil-control": "Oil Control FPS 50+",
   "fusion-water": "Fusion Water Light",
@@ -40,6 +50,7 @@ if (!product) {
     : `Hola AURA, quiero pedir ${product.name} (${product.format}) por ${product.price}. ¿Está disponible?`;
   const action = product.unavailable ? "Avisarme cuando llegue" : "Pedir por WhatsApp";
   const story = productStories[id];
+  const editorial = editorialVisuals[id];
   const ingredients = product.ingredients.map(([name, detail], index) => `<article class="ingredient reveal"><span>0${index + 1}</span><h3>${name}</h3><p>${detail}</p></article>`).join("");
   const steps = product.use.map((step, index) => `<li><span>0${index + 1}</span>${step}</li>`).join("");
   const questions = story.questions.map((question, index) => `<article><span>0${index + 1}</span><p>${question}</p></article>`).join("");
@@ -47,6 +58,7 @@ if (!product) {
   document.querySelector("#product-page").innerHTML = `
     <section class="product-hero"><div class="product-copy reveal"><p class="eyebrow">${product.brand} · ${product.category}</p><h1>${displayName}</h1><p class="full-product-name">${product.name}</p><p class="intro">${product.intro}</p><div class="meta"><span>${product.format}</span><span>${product.skin}</span></div><a class="cta" href="https://wa.me/${phone}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">${action} ↗</a></div><div class="product-image reveal"><img src="${product.image}" alt="${product.name}" /><div class="price-panel"><s>${product.previous}</s><strong>${product.price}</strong></div></div></section>
     <section class="promise"><div class="reveal"><p class="eyebrow">La idea detrás de la fórmula</p><h2>No es solo un paso. Es una decisión para tu piel.</h2></div><p class="reveal">${product.intro} Revisa cada detalle para entender qué aporta a tu rutina y elegir con más seguridad.</p></section>
+    <section class="editorial-visual"><div class="editorial-art reveal"><img src="${editorial.image}" alt="Ilustración editorial sobre ${editorial.eyebrow.toLowerCase()}" /></div><div class="editorial-copy reveal"><p class="eyebrow">${editorial.eyebrow}</p><h2>${editorial.title}</h2><p>${editorial.copy}</p><div class="editorial-ingredients">${product.ingredients.slice(0, 3).map(([name]) => `<span>${name}</span>`).join("")}</div></div></section>
     <section class="ingredients"><div class="section-title reveal"><p class="eyebrow">Ingredientes destacados</p><h2>Qué contiene y qué función cumple.</h2><p>Mostramos los ingredientes funcionales más relevantes de la fórmula. Verifica siempre el empaque recibido para consultar el INCI vigente y descartar alergias personales.</p></div><div class="ingredient-list">${ingredients}</div></section>
     <section class="technology"><div class="reveal"><p class="eyebrow">Tecnología / enfoque</p><h2>La ciencia explicada sin complicarla.</h2></div><p class="tech-copy reveal">${product.technology}</p></section>
     <section class="science"><div class="section-title reveal"><p class="eyebrow">Cómo actúa en la rutina</p><h2>La formulación, vista de cerca.</h2></div><div class="science-copy reveal"><p>${story.science}</p><div><span>Ingrediente</span><i>→</i><span>Tecnología / fórmula</span><i>→</i><span>Experiencia de uso</span></div></div></section>
