@@ -2,6 +2,18 @@ const params = new URLSearchParams(window.location.search);
 const id = params.get("product");
 const product = window.AURA_PRODUCTS[id];
 const phone = "573212156678";
+const productImageAssets = {
+  "oil-control": "assets/products/oil-control.jpeg",
+  "fusion-water": "assets/products/fusion-water.jpeg",
+  "cetaphil-cleanser": "assets/products/cetaphil-cleanser.jpeg",
+  "cerave-foaming": "assets/products/cerave-foaming.jpeg",
+  "cerave-hydrating-16": "assets/products/cerave-hydrating-16.jpeg",
+  "cerave-moisturizing": "assets/products/cerave-moisturizing.jpeg",
+  "bioderma-sensibio": "assets/products/bioderma-sensibio.jpeg",
+  "cerave-hydrating-19": "assets/products/cerave-hydrating-19.jpeg"
+};
+
+if (product && productImageAssets[id]) product.image = productImageAssets[id];
 
 function useElegantArrows() {
   document.querySelectorAll("a, button").forEach((element) => {
@@ -58,7 +70,7 @@ if (!product) {
   document.querySelector("#product-page").innerHTML = `
     <section class="product-hero"><div class="product-copy reveal"><p class="eyebrow">${product.brand} · ${product.category}</p><h1>${displayName}</h1><p class="full-product-name">${product.name}</p><p class="intro">${product.intro}</p><div class="meta"><span>${product.format}</span><span>${product.skin}</span></div><a class="cta" href="https://wa.me/${phone}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">${action} ↗</a></div><div class="product-image reveal"><img src="${product.image}" alt="${product.name}" /><div class="price-panel"><s>${product.previous}</s><strong>${product.price}</strong></div></div></section>
     <section class="promise"><div class="reveal"><p class="eyebrow">La idea detrás de la fórmula</p><h2>No es solo un paso. Es una decisión para tu piel.</h2></div><p class="reveal">${product.intro} Revisa cada detalle para entender qué aporta a tu rutina y elegir con más seguridad.</p></section>
-    <section class="editorial-visual"><div class="editorial-art reveal"><img src="${editorial.image}" alt="Ilustración editorial sobre ${editorial.eyebrow.toLowerCase()}" /></div><div class="editorial-copy reveal"><p class="eyebrow">${editorial.eyebrow}</p><h2>${editorial.title}</h2><p>${editorial.copy}</p><div class="editorial-ingredients">${product.ingredients.slice(0, 3).map(([name]) => `<span>${name}</span>`).join("")}</div></div></section>
+    <section class="editorial-visual"><div class="editorial-art reveal"><img src="${product.image}" alt="${product.name}" /></div><div class="editorial-copy reveal"><p class="eyebrow">${editorial.eyebrow}</p><h2>${editorial.title}</h2><p>${editorial.copy}</p><div class="editorial-ingredients">${product.ingredients.slice(0, 3).map(([name]) => `<span>${name}</span>`).join("")}</div></div></section>
     <section class="ingredients"><div class="section-title reveal"><p class="eyebrow">Ingredientes destacados</p><h2>Qué contiene y qué función cumple.</h2><p>Mostramos los ingredientes funcionales más relevantes de la fórmula. Verifica siempre el empaque recibido para consultar el INCI vigente y descartar alergias personales.</p></div><div class="ingredient-list">${ingredients}</div></section>
     <section class="technology"><div class="reveal"><p class="eyebrow">Tecnología / enfoque</p><h2>La ciencia explicada sin complicarla.</h2></div><p class="tech-copy reveal">${product.technology}</p></section>
     <section class="science"><div class="section-title reveal"><p class="eyebrow">Cómo actúa en la rutina</p><h2>La formulación, vista de cerca.</h2></div><div class="science-copy reveal"><p>${story.science}</p><div><span>Ingrediente</span><i>→</i><span>Tecnología / fórmula</span><i>→</i><span>Experiencia de uso</span></div></div></section>

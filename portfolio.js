@@ -19,6 +19,22 @@ useElegantArrows();
 const filters = document.querySelectorAll("[data-filter]");
 const cards = document.querySelectorAll(".product-card");
 const count = document.querySelector("#product-count");
+const productImageAssets = {
+  "oil-control": "assets/products/oil-control.jpeg",
+  "fusion-water": "assets/products/fusion-water.jpeg",
+  "cetaphil-cleanser": "assets/products/cetaphil-cleanser.jpeg",
+  "cerave-foaming": "assets/products/cerave-foaming.jpeg",
+  "cerave-hydrating-16": "assets/products/cerave-hydrating-16.jpeg",
+  "cerave-moisturizing": "assets/products/cerave-moisturizing.jpeg",
+  "bioderma-sensibio": "assets/products/bioderma-sensibio.jpeg",
+  "cerave-hydrating-19": "assets/products/cerave-hydrating-19.jpeg"
+};
+
+cards.forEach((card) => {
+  const image = card.querySelector("img");
+  const imagePath = productImageAssets[card.dataset.productId];
+  if (image && imagePath) image.src = imagePath;
+});
 
 function filterProducts(filter) {
   let visible = 0;
