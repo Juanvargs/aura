@@ -1616,3 +1616,33 @@ footer {
     align-items:center;
   }
 }
+
+/* Enlace para saltar al contenido: solo aparece al usar el teclado. */
+.skip-link {
+  position:absolute;
+  left:1rem;
+  top:-4rem;
+  z-index:20;
+  padding:.7rem 1rem;
+  border-radius:99px;
+  background:var(--ink);
+  color:#fff;
+  font-weight:700;
+  font-size:.85rem;
+}
+
+.skip-link:focus {
+  top:1rem;
+}
+
+/* Nota del catálogo con un largo de línea cómodo. */
+.catalog-note {
+  max-width:68ch;
+  font-size:.8rem;
+}
+
+/* Oculto, el botón flotante tampoco recibe el foco del teclado. */
+body.catalog-active .whatsapp {
+  visibility:hidden;
+  transition:opacity .25s, transform .25s, visibility 0s .25s;
+}

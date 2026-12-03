@@ -57,6 +57,9 @@ No hay modo oscuro.
 - **Ficha en el teléfono**: la foto del producto va primero, luego nombre, precio y botón; encabezado fijo.
 - **Toques**: chips, filtros y "Ver ficha técnica" miden al menos 44 px de alto.
 - **Foco visible**: contorno del navegador o `3px solid --gold`.
+- **Saltar al contenido**: primer enlace de cada página, visible solo al usar el teclado.
+- **Botón flotante de WhatsApp**: se oculta (y deja de recibir foco) sobre el catálogo y las preguntas frecuentes,
+  donde taparía botones propios.
 
 ## Imágenes
 

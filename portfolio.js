@@ -117,9 +117,14 @@ document.querySelectorAll("[data-diagnosis]").forEach((button) => button.addEven
 }));
 
 const floatingWhatsapp = document.querySelector(".whatsapp");
+// El botón flotante se oculta donde taparía botones propios (catálogo y preguntas frecuentes).
+const fabZones = [catalogSection, document.querySelector(".policies")].filter(Boolean);
 
-if (catalogSection && floatingWhatsapp) {
-  new IntersectionObserver((entries) => {
-    document.body.classList.toggle("catalog-active", entries[0].isIntersecting);
-  }, { threshold: 0.06 }).observe(catalogSection);
+if (fabZones.length && floatingWhatsapp) {
+  const inside = new Set();
+  const fabObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => (entry.isIntersecting ? inside.add(entry.target) : inside.delete(entry.target)));
+    document.body.classList.toggle("catalog-active", inside.size > 0);
+  }, { threshold: 0.06 });
+  fabZones.forEach((zone) => fabObserver.observe(zone));
 }

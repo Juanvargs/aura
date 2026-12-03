@@ -1357,3 +1357,36 @@ footer {
     padding:2.2rem 7vw 3rem;
   }
 }
+
+/* Enlace para saltar al contenido: solo aparece al usar el teclado. */
+.skip-link {
+  position:absolute;
+  left:1rem;
+  top:-4rem;
+  z-index:20;
+  padding:.7rem 1rem;
+  border-radius:99px;
+  background:var(--ink);
+  color:#fff;
+  font-weight:700;
+  font-size:.85rem;
+}
+
+.skip-link:focus {
+  top:1rem;
+}
+
+#product-page:focus {
+  outline:none;
+}
+
+/* Tecnología y "cómo actúa" van juntas en una sola sección. */
+.technology .tech-copy p {
+  margin:0 0 1rem;
+}
+
+.technology .tech-copy p:last-child {
+  margin-bottom:0;
+  color:#d6e3df;
+}
+
