@@ -1330,3 +1330,30 @@ footer {
 .steps {
   --gold-text:#7a5620;
 }
+
+/* ===== Teléfono: la foto del producto va primero ===== */
+@media (max-width: 760px) {
+  header {
+    position:sticky;
+    top:0;
+    z-index:5;
+    border-bottom:1px solid #ece7df;
+  }
+
+  .product-hero {
+    padding:0;
+  }
+
+  .product-image {
+    order:-1;
+    height:300px;
+  }
+
+  .product-image img {
+    height:250px;
+  }
+
+  .product-copy {
+    padding:2.2rem 7vw 3rem;
+  }
+}

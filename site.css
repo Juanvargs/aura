@@ -1485,3 +1485,134 @@ footer {
 .closing {
   --gold-text:#ecca94;
 }
+
+/* ===== Teléfono: encabezado fijo y tarjetas horizontales ===== */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top:4.5rem;
+  }
+
+  /* Logo y menú en una sola fila que sigue visible al bajar. */
+  .site-header {
+    position:fixed;
+    top:0;
+    left:0;
+    flex-wrap:nowrap;
+    gap:.75rem;
+    padding:.55rem 0 .55rem 5vw;
+    background:var(--paper);
+    border-bottom:1px solid #ece7df;
+  }
+
+  .site-header nav {
+    flex:1;
+    min-width:0;
+    width:auto;
+    padding:0 5vw 0 0;
+  }
+
+  .site-header nav a {
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+  }
+
+  .hero-copy {
+    padding-top:96px;
+  }
+
+  .filter {
+    min-height:44px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Foto a la izquierda, datos a la derecha; ficha y botón a todo el ancho. */
+  .product-card {
+    display:grid;
+    grid-template-columns:7.5rem minmax(0,1fr);
+    align-items:start;
+    column-gap:1rem;
+    padding:1rem;
+  }
+
+  .product-card .image-wrap,
+  .product-card:has(.tech-sheet[open]) .image-wrap {
+    grid-column:1;
+    grid-row:1 / span 4;
+    width:7.5rem;
+    height:auto;
+    aspect-ratio:3 / 4;
+    padding:.5rem .5rem 1.9rem;
+    border-bottom:0;
+  }
+
+  .product-card .brand-badge {
+    top:auto;
+    bottom:.35rem;
+    left:50%;
+    transform:translateX(-50%);
+    white-space:nowrap;
+  }
+
+  .product-card .stock {
+    top:.35rem;
+    right:.35rem;
+  }
+
+  .product-card .featured-tag {
+    display:none;
+  }
+
+  .card-content {
+    display:contents;
+  }
+
+  .card-content > * {
+    grid-column:2;
+  }
+
+  .card-content .type {
+    margin:0 0 .4rem;
+  }
+
+  .card-content h3 {
+    font-size:1.25rem;
+  }
+
+  .product-card .skin {
+    margin:.45rem 0 .5rem;
+  }
+
+  /* Los beneficios ya están en la ficha técnica. */
+  .card-content ul {
+    display:none;
+  }
+
+  .card-content .type { grid-row:1; }
+  .card-content h3 { grid-row:2; }
+  .card-content .skin { grid-row:3; }
+
+  .card-content .price {
+    grid-row:4;
+    align-self:end;
+    margin-top:0;
+  }
+
+  .card-content .tech-sheet { grid-row:5; }
+  .card-content .buy { grid-row:6; }
+
+  .card-content .tech-sheet,
+  .card-content .buy {
+    grid-column:1 / -1;
+  }
+
+  .card-content .tech-sheet {
+    margin:1rem 0 0;
+  }
+
+  .card-content .tech-sheet summary {
+    min-height:44px;
+    align-items:center;
+  }
+}

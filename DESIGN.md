@@ -51,7 +51,11 @@ No hay modo oscuro.
 - **Filtros**: chips con `aria-pressed`; activo en `--ink`.
 - **Tarjeta de producto**: foto cuadrada sobre `#f3f5f1`, marca arriba a la izquierda, beneficios con viñeta dorada,
   ficha técnica plegable, precio anterior tachado y precio actual en Playfair. El nombre es un enlace a la ficha.
-- **Menú en el teléfono**: fila deslizable de chips debajo del logo.
+- **Menú en el teléfono**: logo y fila deslizable de chips en una sola franja fija arriba (sigue visible al bajar).
+- **Tarjeta en el teléfono (< 560 px)**: horizontal, foto a la izquierda y datos y precio a la derecha; la ficha técnica
+  y el botón van a todo el ancho; la lista de beneficios se oculta (ya está en la ficha técnica).
+- **Ficha en el teléfono**: la foto del producto va primero, luego nombre, precio y botón; encabezado fijo.
+- **Toques**: chips, filtros y "Ver ficha técnica" miden al menos 44 px de alto.
 - **Foco visible**: contorno del navegador o `3px solid --gold`.
 
 ## Imágenes
