@@ -17,7 +17,10 @@ en `site.css` (inicio) y `product.css` (ficha); las páginas usan esos nombres, 
 | `--muted` | `#5b6865` | Texto secundario (contraste ≥ 4.5:1 sobre crema) |
 | `--gold` | `#b98b45` | **Solo adornos**: líneas, viñetas, bordes, foco |
 | `--gold-text` | `#8a6326` | Texto dorado pequeño sobre fondo claro (etiquetas, "eyebrows") |
-| `--gold-text` en bandas oscuras | `#d9ae6c` | Se redefine en `.quick-guide`, `.confidence`, `.closing`, `footer` |
+| `--gold-text` en bandas oscuras | `#d9ae6c` | Se redefine en `.quick-guide`, `.confidence`, `.technology`, `footer` |
+| `--gold-text` en el cierre | `#ecca94` | `.closing` (degradado que termina más claro) |
+| `--gold-text` sobre menta | `#7a5620` | `.steps`, números de `.how-it-works` |
+| Precio anterior | `#6b7471` | Precio tachado (≥ 4.5:1 sobre blanco) |
 | `--cream` | `#fbf8f2` | Fondo general |
 | `--paper` | `#fffefa` | Hero, tarjetas y secciones claras |
 | `--mint` | `#dfebe7` | Sección "Comprar es sencillo" |

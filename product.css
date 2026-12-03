@@ -89,7 +89,7 @@ header {
 .eyebrow {
   margin:0 0 1rem;
   color:var(--gold-text);
-  font-size:.68rem;
+  font-size:.72rem;
   font-weight:700;
   letter-spacing:.15em;
   text-transform:uppercase;
@@ -171,7 +171,7 @@ header {
 
 .price-panel s {
   font-size:.72rem;
-  color:#8d9793;
+  color:#6b7471;
 }
 
 .price-panel strong {
@@ -306,7 +306,7 @@ section {
   border-top:1px solid #9cbab1;
   padding-top:1rem;
   font-size:.88rem;
-  color:#5d746e;
+  color:#4f5e5b;
 }
 
 .steps li span {
@@ -409,7 +409,7 @@ footer a:last-child {
     width:60px;
   }
   .header-buy {
-    font-size:.68rem;
+    font-size:.75rem;
     padding:.6rem .7rem;
   }
   .back {
@@ -1072,7 +1072,7 @@ footer a:last-child {
 }
 
 .brand-wordmark span {
-  font:700 .62rem "DM Sans",sans-serif;
+  font:700 .72rem "DM Sans",sans-serif;
   letter-spacing:.09em;
   color:var(--gold-text);
   vertical-align:middle;
@@ -1084,7 +1084,7 @@ footer a:last-child {
     font-size:1rem;
   }
   .brand-wordmark span {
-    font-size:.56rem;
+    font-size:.7rem;
   }
 }
 
@@ -1251,7 +1251,7 @@ body.catalog-active .whatsapp {
 }
 
 .hero-price s {
-  color:#858d8b;
+  color:#6b7471;
 }
 
 .hero-price strong {
@@ -1315,4 +1315,18 @@ footer {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:.8rem;
   }
+}
+
+/* Dorado de texto según el fondo de cada sección. */
+.technology,
+footer {
+  --gold-text:#d9ae6c;
+}
+
+.closing {
+  --gold-text:#ecca94;
+}
+
+.steps {
+  --gold-text:#7a5620;
 }

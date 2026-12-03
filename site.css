@@ -224,10 +224,10 @@ a {
 .hero-visual>p {
   position:absolute;
   bottom:1.2rem;
-  font-size:.62rem;
+  font-size:.72rem;
   font-weight:700;
   letter-spacing:.16em;
-  color:#50706b;
+  color:#33534e;
   z-index:3;
 }
 
@@ -401,7 +401,7 @@ a {
 .featured-tag {
   right:.7rem;
   bottom:.7rem;
-  color:#92693d;
+  color:#7a5620;
   background:#faedd8;
 }
 
@@ -462,7 +462,7 @@ a {
 }
 
 .price s {
-  color:#858d8b;
+  color:#6b7471;
   font-size:.73rem;
 }
 
@@ -526,7 +526,7 @@ a {
 .how-it-works p {
   font-size:.82rem;
   margin:.6rem 0;
-  color:#61726e;
+  color:#4f5e5b;
 }
 
 .how-it-works b {
@@ -971,7 +971,7 @@ footer a:last-child {
 
 .routine-grid article>span {
   color:var(--gold-text);
-  font-size:.66rem;
+  font-size:.74rem;
   font-weight:700;
   letter-spacing:.13em;
   text-transform:uppercase;
@@ -1226,7 +1226,7 @@ footer a:last-child {
 }
 
 .site-header .brand-wordmark span {
-  font:700 .62rem "DM Sans",sans-serif;
+  font:700 .72rem "DM Sans",sans-serif;
   letter-spacing:.09em;
   color:var(--gold-text);
   vertical-align:middle;
@@ -1261,7 +1261,7 @@ footer a:last-child {
     font-size:1rem;
   }
   .site-header .brand-wordmark span {
-    font-size:.56rem;
+    font-size:.7rem;
   }
 }
 
@@ -1474,4 +1474,14 @@ footer {
 
 .image-wrap img {
   min-height:0;
+}
+
+/* Números de las secciones claras: dorado más oscuro sobre fondo menta. */
+.how-it-works span {
+  color:#7a5620;
+}
+
+/* El cierre tiene un degradado que termina más claro: el dorado sube un tono. */
+.closing {
+  --gold-text:#ecca94;
 }
