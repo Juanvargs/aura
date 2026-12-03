@@ -1,5 +1,6 @@
 const phone = "573212156678";
 
+// Los enlaces ya traen su href en el HTML; esto solo los mantiene al día si cambia el mensaje.
 document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   const message = link.dataset.message || "Hola AURA, quiero información sobre sus productos.";
   link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
@@ -19,22 +20,19 @@ useElegantArrows();
 const filters = document.querySelectorAll("[data-filter]");
 const cards = document.querySelectorAll(".product-card");
 const count = document.querySelector("#product-count");
-const productImageAssets = {
-  "oil-control": "assets/products/oil-control.jpeg",
-  "fusion-water": "assets/products/fusion-water.jpeg",
-  "cetaphil-cleanser": "assets/products/cetaphil-cleanser.jpeg",
-  "cerave-foaming": "assets/products/cerave-foaming.jpeg",
-  "cerave-hydrating-16": "assets/products/cerave-hydrating-16.jpeg",
-  "cerave-moisturizing": "assets/products/cerave-moisturizing.jpeg",
-  "bioderma-sensibio": "assets/products/bioderma-sensibio.jpeg",
-  "cerave-hydrating-19": "assets/products/cerave-hydrating-19.jpeg"
-};
+const catalogSection = document.querySelector("#catalogo");
 
-cards.forEach((card) => {
-  const image = card.querySelector("img");
-  const imagePath = productImageAssets[card.dataset.productId];
-  if (image && imagePath) image.src = imagePath;
-});
+function updateCount(visible) {
+  count.textContent = `${visible} ${visible === 1 ? "producto" : "productos"}`;
+}
+
+function setActiveFilter(filter) {
+  document.querySelectorAll(".filter").forEach((button) => {
+    const active = button.dataset.filter === filter;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
 
 function filterProducts(filter) {
   let visible = 0;
@@ -43,13 +41,23 @@ function filterProducts(filter) {
     card.classList.toggle("hidden", !show);
     if (show) visible += 1;
   });
-  count.textContent = `${visible} ${visible === 1 ? "producto" : "productos"}`;
-  document.querySelectorAll(".filter").forEach((button) => button.classList.toggle("active", button.dataset.filter === filter));
+  updateCount(visible);
+  setActiveFilter(filter);
+}
+
+function showProducts(ids) {
+  cards.forEach((card) => card.classList.toggle("hidden", !ids.includes(card.dataset.productId)));
+  updateCount(ids.length);
+  setActiveFilter(null);
+}
+
+function scrollToCatalog() {
+  catalogSection.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 filters.forEach((button) => button.addEventListener("click", () => {
   filterProducts(button.dataset.filter);
-  document.querySelector("#catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollToCatalog();
 }));
 
 const observer = new IntersectionObserver((entries) => {
@@ -58,26 +66,27 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
+// Cada necesidad muestra exactamente los productos que menciona su texto.
 const diagnosisContent = {
   oil: {
     title: "Control de brillo",
-    text: "Explora limpiadores para piel mixta a grasa y protectores con acabado seco. Empieza por la categoría de limpieza o protección solar.",
-    filter: "proteccion"
+    text: "Limpiadores para piel mixta a grasa y un protector con acabado seco.",
+    ids: ["cerave-foaming", "cetaphil-cleanser", "oil-control"]
   },
   dry: {
     title: "Confort e hidratación",
-    text: "Explora limpieza hidratante y crema para apoyar la barrera de una piel normal a seca.",
-    filter: "hidratacion"
+    text: "Limpieza hidratante y crema para apoyar la barrera de una piel normal a seca.",
+    ids: ["cerave-hydrating-16", "cerave-hydrating-19", "cerave-moisturizing"]
   },
   sensitive: {
     title: "Limpieza sensible",
-    text: "Explora opciones de limpieza suave y sin enjuague. Lee siempre la ficha técnica y confirma ingredientes si tienes alergias.",
-    filter: "limpieza"
+    text: "Opciones de limpieza suave, con y sin enjuague. Lee la ficha técnica y confirma ingredientes si tienes alergias.",
+    ids: ["bioderma-sensibio", "cerave-hydrating-16", "cerave-hydrating-19"]
   },
   sun: {
     title: "Protección diaria",
-    text: "Explora los protectores SPF 50+ del portafolio y compara acabado mate o cobertura ligera con color.",
-    filter: "proteccion"
+    text: "Protectores SPF 50+: acabado mate para piel grasa o cobertura ligera con color.",
+    ids: ["oil-control", "fusion-water"]
   }
 };
 
@@ -85,8 +94,28 @@ const diagnosisResult = document.querySelector(".diagnosis-result");
 const diagnosisTitle = diagnosisResult.querySelector("h3");
 const diagnosisText = diagnosisResult.querySelector("p:not(.eyebrow)");
 const diagnosisAction = diagnosisResult.querySelector(".diagnosis-action");
+let selectedDiagnosis = null;
 
-const catalogSection = document.querySelector("#catalogo");
+diagnosisAction.addEventListener("click", (event) => {
+  if (!selectedDiagnosis) return;
+  event.preventDefault();
+  showProducts(selectedDiagnosis.ids);
+  scrollToCatalog();
+});
+
+document.querySelectorAll("[data-diagnosis]").forEach((button) => button.addEventListener("click", () => {
+  selectedDiagnosis = diagnosisContent[button.dataset.diagnosis];
+  document.querySelectorAll("[data-diagnosis]").forEach((option) => {
+    const active = option === button;
+    option.classList.toggle("active", active);
+    option.setAttribute("aria-pressed", String(active));
+  });
+  diagnosisTitle.textContent = selectedDiagnosis.title;
+  diagnosisText.textContent = selectedDiagnosis.text;
+  const total = selectedDiagnosis.ids.length;
+  diagnosisAction.textContent = `Ver ${total} ${total === 1 ? "producto" : "productos"}`;
+}));
+
 const floatingWhatsapp = document.querySelector(".whatsapp");
 
 if (catalogSection && floatingWhatsapp) {
@@ -94,30 +123,3 @@ if (catalogSection && floatingWhatsapp) {
     document.body.classList.toggle("catalog-active", entries[0].isIntersecting);
   }, { threshold: 0.06 }).observe(catalogSection);
 }
-
-document.querySelectorAll("[data-diagnosis]").forEach((button) => button.addEventListener("click", () => {
-  const result = diagnosisContent[button.dataset.diagnosis];
-  document.querySelectorAll("[data-diagnosis]").forEach((option) => option.classList.toggle("active", option === button));
-  diagnosisTitle.textContent = result.title;
-  diagnosisText.textContent = result.text;
-  diagnosisAction.textContent = "Explorar productos";
-  diagnosisAction.onclick = (event) => {
-    event.preventDefault();
-    filterProducts(result.filter);
-    document.querySelector("#catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-}));
-
-document.querySelectorAll(".product-card[data-product-id]").forEach((card) => {
-  const openProduct = (event) => {
-    if (event.target.closest("a, button, summary, details")) return;
-    window.location.href = `product-detail.html?product=${card.dataset.productId}`;
-  };
-  card.addEventListener("click", openProduct);
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      window.location.href = `product-detail.html?product=${card.dataset.productId}`;
-    }
-  });
-});
