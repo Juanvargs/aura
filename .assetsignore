@@ -1,3 +1,5 @@
 .git
 *.md
 README*
+wrangler.jsonc
+node_modules

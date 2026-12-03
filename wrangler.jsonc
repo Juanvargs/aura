@@ -1,0 +1,10 @@
+{
+  // Sitio estático de AURA en Cloudflare Workers.
+  "name": "aura",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./",
+    // Muestra 404.html cuando la dirección no existe.
+    "not_found_handling": "404-page"
+  }
+}

@@ -1280,3 +1280,39 @@ body.catalog-active .whatsapp {
 footer {
   padding-bottom:5.5rem;
 }
+
+/* Si queda una imagen sola en la última fila, va centrada. */
+.close-up-grid figure:last-child:nth-child(odd) {
+  grid-column:1 / -1;
+  justify-self:center;
+  width:calc(50% - .6rem);
+}
+
+/* Fotos verticales (9:16) de la crema CeraVe */
+.close-up-strip {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1.2rem;
+  margin-top:1.2rem;
+}
+
+.close-up-strip figure {
+  margin:0;
+}
+
+.close-up-strip img {
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+@media (max-width: 760px) {
+  .close-up-grid figure:last-child:nth-child(odd) {
+    width:100%;
+  }
+
+  .close-up-strip {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.8rem;
+  }
+}
